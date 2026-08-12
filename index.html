@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Community Event Planner</title>
+  <!-- Bootstrap 5 CSS for visual styling -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <!-- FontAwesome Icons for UI enhancement -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="bg-light">
+
+  <div class="container py-4">
+    <!-- Header / Frame 1 -->
+    <header class="p-4 mb-4 text-white rounded bg-primary shadow-sm text-center">
+      <h1 class="h3 font-weight-bold mb-0">COMMUNITY EVENT PLANNER</h1>
+    </header>
+
+    <!-- Add / Edit Event Form / Frame 2 -->
+    <section class="card shadow-sm mb-4">
+      <div class="card-body">
+        <h2 class="h5 card-title mb-3" id="form-heading">ADD NEW EVENT</h2>
+        <form id="event-form">
+          <input type="hidden" id="event-id" />
+          
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label for="event-title" class="form-label">Event Title :</label>
+              <input type="text" id="event-title" class="form-control" placeholder="e.g. Park Cleanup Drive" required />
+            </div>
+
+            <div class="col-md-3">
+              <label for="event-date" class="form-label">Date :</label>
+              <input type="date" id="event-date" class="form-control" required />
+            </div>
+
+            <div class="col-md-3">
+              <label for="event-category" class="form-label">Category :</label>
+              <select id="event-category" class="form-select" required>
+                <option value="" disabled selected>[ Select category ]</option>
+                <option value="Environment">Environment</option>
+                <option value="Education">Education</option>
+                <option value="Social">Social</option>
+                <option value="Sports">Sports</option>
+                <option value="Arts">Arts</option>
+              </select>
+            </div>
+
+            <div class="col-12">
+              <label for="event-description" class="form-label">Description :</label>
+              <textarea id="event-description" class="form-control" rows="2" placeholder="Brief event details..." required></textarea>
+            </div>
+
+            <div class="col-12 text-end">
+              <button type="button" id="cancel-edit-btn" class="btn btn-secondary d-none me-2">Cancel</button>
+              <button type="submit" id="submit-btn" class="btn btn-primary">[ Submit Event ]</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- Search & Filter Controls / Frame 3 -->
+    <section class="card shadow-sm mb-4">
+      <div class="card-body">
+        <h2 class="h5 card-title mb-3">Search & Filter</h2>
+        <div class="row g-3">
+          <div class="col-md-6">
+            <input type="text" id="search-input" class="form-control" placeholder="[ Search event .......... ]" />
+          </div>
+          <div class="col-md-6">
+            <select id="filter-category" class="form-select">
+              <option value="All">[ All Categories ]</option>
+              <option value="Environment">Environment</option>
+              <option value="Education">Education</option>
+              <option value="Social">Social</option>
+              <option value="Sports">Sports</option>
+              <option value="Arts">Arts</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Event Cards Container -->
+    <main>
+      <h2 class="h4 mb-3">Upcoming Events :</h2>
+      <div id="events-grid" class="row g-4">
+        <!-- Event Cards dynamically inserted via JavaScript -->
+      </div>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
